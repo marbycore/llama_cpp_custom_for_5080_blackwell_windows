@@ -1,0 +1,47 @@
+Cree el archivo en {{BENCHMARK_OUT_PATH}}
+
+Usted es un arquitecto senior de computación gráfica WebGL, Three.js y animación procedural 3D.
+Su objetivo es programar de forma autónoma una demostración 3D interactiva monolítica `index.html` de ultra alta fidelidad visual y máxima dinámica rítmica que represente un CONCIERTO PUNK ROCK EN ESTILO VOXEL.
+
+### REGLAS DE ENTREGA Y EJECUCIÓN (ESTRICTO):
+1. Entregue un ÚNICO ARCHIVO MONOLÍTICO `index.html` que incluya todo el HTML, CSS en `<style>` y JavaScript en `<script>`.
+2. Cargue Three.js r128 mediante CDN (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js) en la cabecera `<head>`.
+3. Prohibido utilizar módulos ES6 (`import/export`), comentarios tipo `// TODO` o archivos externos (modelos GLTF, imágenes o audio MP3). Todo se construye proceduralmente mediante cubos `THREE.BoxGeometry`.
+4. Pantalla completa sin barras de desplazamiento (`overflow: hidden`) y HUD neón minimalista en la esquina superior izquierda ("⚡ VOXEL PUNK LIVE MOSHPIT | 140 BPM | FPS").
+5. No te detegas a leer archivos MD
+---
+
+### ESPECIFICACIONES DE DISEÑO Y ELEMENTOS ESCÉNICOS DETALLADOS:
+
+#### 1. ESCENARIO, EQUIPAMIENTO Y ESCENOGRAFÍA PUNK:
+- **Pared Trasera de Ladrillo y Grafitis:** Una pared de fondo con textura de ladrillos voxel, con pósters punk de colores deshojados y trazos de grafiti neón. Una pancarta "PUNK" colgada en la zona superior trasera.
+- **Amplificadores de Guitarra y Bajo (Stacks estilo Marshall):** En los laterales traseros del escenario, stacks de amplificadores formados por dos cajas negras con rejilla frontal de tela clara, bordes metálicos plateados, parlantes internos y un cabezal superior con potenciómetros blancos e interruptor LED rojo encendido.
+- **Monitores de Suelo y Pedaleras de Efectos:** Monitores en cuña metálicos en el borde frontal del escenario y pedaleras con pedales de colores neón y cables serpenteantes en el suelo.
+- **Flight Cases (Cajas de Gira):** Cajas negras de transporte con esquinas y cierres de aluminio plateado brillante en los extremos del escenario.
+- **Barrera de Contención Metálica:** Barrera metálica que separa el escenario del público.
+
+#### 2. SET COMPLETO DE BATERÍA VOXEL Y MICROFONÍA:
+- Batería detallada con bombo frontal (con aro y parche frontal), tarola sobre trípode metálico, dos tom-toms aéreos sobre el bombo, dos toms de piso laterales, hi-hat metálico con pedal y platillos crash y ride dorados brillantes en ángulo.
+- Banquillo voxel para el baterista posicionado justo detrás de la batería.
+- Pedestales metálicos de micrófono con cuello de ganso y cápsulas de micrófono neón frente al vocalista y guitarras.
+
+#### 3. BANDA PUNK EN ACTUACIÓN:
+- **Jerarquía Anatómica Articulada (makePerson):** Todos los personajes (músicos y público) construidos con una jerarquía estricta de grupos Three.js: rootGroup en suelo -> torsoGroup a la cadera -> headGroup en el cuello, armLGroup y armRGroup en los hombros, y piernas en la cadera.
+- **Vocalista (Centro del Escenario):** Frente al micrófono, con inclinación de torso y cabeceo (headbanging) al ritmo de 140 BPM.
+- **Guitarrista y Bajista (Flancos Izquierdo y Derecho):** Sosteniendo guitarras y bajos neón tridimensionales con mástil y clavijero cruzados en el pecho, realizando movimientos de rasgueo activo con el brazo derecho y cabeceo rítmico.
+- **Baterista (DETRÁS de la Batería Z = -2.2):** Sentado en el banquillo detrás del kit, alternando golpes de baqueta verticales sobre la tarola y platillos.
+
+#### 4. PÚBLICO EN POGO MOSHPIT ACTIVO (CROWD ANIMATION):
+- **Orientación Obligatoria (180°):** El público se ubica frente al escenario entre Z = 3.5 y Z = 12, rotado 180 grados (Math.PI en Y) para estar MIRANDO DE FRENTE HACIA LA BANDA.
+- **Animación Pogo Orgánica e Intensa:** Cada espectador del público debe tener una fase de tiempo individual (phase1, phase2) y realizar durante el bucle de renderizado:
+  - Saltos verticales continuos en Y al ritmo del moshpit: Math.max(0, Math.sin(t * 6 + phase1)) * 0.35
+  - Ambos brazos elevados agitando los puños en alto: armL.rotation.x = -1.8 - Math.sin(t * 7 + phase1) * 0.6, armR.rotation.x = -1.8 - Math.cos(t * 8 + phase2) * 0.6
+  - Cabeceo rítmico (headbanging) de sus crestas mohicanas de colores neón.
+
+#### 5. ILUMINACIÓN TECHO ROOF TRUSS Y NIEBLA ATMOSFÉRICA:
+- Estructura o viga metálica (Truss) suspendida en el techo (Y = 8).
+- 4 a 6 Focos SpotLight de colores neón (Magenta, Cyan, Amarillo, Verde) apuntando al escenario cuya intensidad oscile rítmicamente a 140 BPM.
+- Luz ambiental brillante (AmbientLight intensidad 1.3), luz direccional hacia el público para máxima nitidez y niebla tenue en el fondo (scene.fog densidad 0.008).
+- Cámara panorámica orbitando suavemente alrededor del escenario.
+
+GENERE A CONTINUACIÓN EL ARCHIVO `index.html` COMPLETO, REFINADO Y LISTO PARA EJECUTAR:
